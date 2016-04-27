@@ -8,6 +8,7 @@ This page outlines the plans to switch the debug system into Open SoC Debug
 - Use new ring implementation instead of lisnoc16
 - OSD Implementation: https://github.com/opensocdebug/hardware/tree/firstdraft-impl/interconnect/common
 - debug_ring (without _expand)
+- glip to DII (de-)packetization by HIM: https://github.com/opensocdebug/hardware/blob/firstdraft-impl/modules/him/common/osd_him.sv
 
 ### Debug Modules
 
