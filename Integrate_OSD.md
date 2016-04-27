@@ -11,8 +11,8 @@ This page outlines the plans to switch the debug system into Open SoC Debug
 
 ### Debug Modules
 
-#### controller module (HIM in OSD, TCM in OpTiMSoC)
-- https://github.com/opensocdebug/hardware/blob/firstdraft-impl/modules/him/common/osd_him.sv
+#### controller module (SCM in OSD, TCM in OpTiMSoC)
+- https://github.com/opensocdebug/hardware/blob/firstdraft-impl/modules/scm/common/osd_scm.sv
 
 #### Memory access (MAM)
 - Goal: Access memory connected over wishbone through the Diagnosis Interconnect (DI)
