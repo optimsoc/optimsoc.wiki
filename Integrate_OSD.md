@@ -37,7 +37,7 @@ This page outlines the plans to switch the debug system into Open SoC Debug
 ## Implementation Plan
 ### Milestone 1: Bootstrap
 1. Remove all debug support from optimsoc
-2. Integrate new ring interconnect and HIM controller module
+2. Integrate new ring interconnect and SCM controller module
 3. Connect to system with OSD software
 4. Document all steps to get system running
 
