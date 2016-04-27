@@ -1,0 +1,1 @@
+Switch debug system to [Open SoC Debug](Integrate_OSD)
