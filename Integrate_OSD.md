@@ -18,6 +18,9 @@ This page outlines the plans to switch the debug system into Open SoC Debug
 #### Memory access (MAM)
 - Goal: Access memory connected over wishbone through the Diagnosis Interconnect (DI)
 - Old implementation in https://github.com/optimsoc/sources/tree/master/src/soc/hw/debug_system/verilog/ mam_*.v
+- Specs in https://github.com/opensocdebug/hardware/blob/firstdraft-impl/modules/mam/doc/specification.md
+- New implementation in https://github.com/opensocdebug/hardware/blob/firstdraft-impl/modules/mam/common/osd_mam.sv
+- Missing: MAM System Interface <-> Wishbone
 
 #### System Trace Module (STM)
 - Use new implementation in OSD: 
