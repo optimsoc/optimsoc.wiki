@@ -9,6 +9,7 @@ The goal of this project is to
 
 * (IN PROGRESS) fusesoc Vivado backend for synthesis: https://github.com/olofk/fusesoc/pull/93
 * (IN PROGRESS) core naming concept in fusesoc. Currently in discussion.
+* (IN PROGRESS) conditional include of sources depending on build enviornment: https://github.com/olofk/fusesoc/issues/103
 
 ## OpTiMSoC
 
