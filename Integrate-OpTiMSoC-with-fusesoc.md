@@ -23,6 +23,7 @@ The goal of this project is to
 # Project Plan
 ## Milestone 1: Simulation of `compute_tile` with Verilator (early prototype) [DONE]
 
+
 ```shell
 # get optimsoc
 cd ~/src
@@ -35,7 +36,7 @@ cd ~/src/optimsoc
 make BUILD_EXAMPLES=no
 
 # load optimsoc environment (ensure that no other glip/optimsoc parts are in the environment!)
-. ~/src/optimsoc/objdir/dist
+. ~/src/optimsoc/objdir/dist/optimsoc-environment.sh
 
 # build and run simulation
 mdkir ~/src/sim_test_dir
@@ -49,6 +50,9 @@ Open questions:
 
 
 ## Milestone 2: Full simulation (including MIG/DRAM Model) of `compute_tile` with Vivado for nexys 4 DDR (early prototype)
+
+Requirements: 
+* Vivado 2016.2 (`module load xilinx/vivado/2016.2`)
 
 ```shell
 # setup as in Milestone 1, then
@@ -72,6 +76,15 @@ Wenn man das in der GUI öffnet, muss man aufpassen wegen DPI und
 ausführen bzw. in der GUI bei den Simulation Settings das entsprechend
 auswählen (ist keine TCL property..)
 ```
+
+## Vivado GUI
+~~~
+# from the dir where you ran fusesoc before
+cd build/optimsoc_system_compute_tile_dm-nexys4ddr/sim-xsim/
+vivado optimsoc_system_compute_tile_dm-nexys4ddr.xpr
+~~~
+
+In der GUI: Project Settings -> Simulation -> **Uncheck* Clean up simulation files
 
 ## Milestone 3: Synthesis of Milestone 2
 Synthesis of Milestone 2 simulation
