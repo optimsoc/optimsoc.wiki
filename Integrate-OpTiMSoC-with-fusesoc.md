@@ -21,10 +21,7 @@ The goal of this project is to
 
 
 # Project Plan
-## Milestone 1: Simulation of `compute_tile` with Verilator (early prototype)
-
-* Not yet integrated with installed optimsoc framework and custom project
-* Requires many external dependencies from obscure repositories 
+## Milestone 1: Simulation of `compute_tile` with Verilator (early prototype) [DONE]
 
 ```shell
 # get optimsoc
@@ -33,34 +30,33 @@ git clone git@github.com:optimsoc/sources.git optimsoc
 cd optimsoc
 git checkout fusesoc
 
-# get, build and install fusesoc
-cd ~/src
-git clone git@github.com:wallento/fusesoc.git
-cd fusesoc
-./configure --prefix=$HOME/install/fusesoc
-make
-make install
+# build optimsoc
+cd ~/src/optimsoc
+make BUILD_EXAMPLES=no
 
-# get common core files
-cd ~/src
-git clone git@github.com:wallento/fusesoc_cores.git
+# load optimsoc environment (ensure that no other glip/optimsoc parts are in the environment!)
+. ~/src/optimsoc/objdir/dist
 
 # build and run simulation
-cd ~/src/optimsoc
-~/install/fusesoc/fusesoc --verbose --cores-root $HOME/src/optimsoc --cores-root $HOME/src/fusesoc_cores sim optimsoc:sim:compute_tile
+mdkir ~/src/sim_test_dir
+cd ~/src/sim_test_dir
+optimsoc-fusesoc --verbose --cores-root $HOME/src/optimsoc/sim sim optimsoc:sim:compute_tile
 ```
 
 Open questions:
 
 * how do we best pass parameters to verilator (e.g. our mem init file)
-* can we split the build and run part of the simulation?
 
-## Milestone 2: Synthesis of `compute_tile` with Vivado for nexys 4 DDR (early prototype)
 
-* Fusesoc-built synthesis for a `compute_tile` design targeting a Nexys 4 DDR board
-* Backend: Vivado
+## Milestone 2: Full simulation (including MIG/DRAM Model) of `compute_tile` with Vivado for nexys 4 DDR (early prototype)
 
 ```shell
-# same setup as in Milestone 1
-~/install/fusesoc/fusesoc --verbose --cores-root $HOME/src/optimsoc --cores-root $HOME/src/fusesoc_cores build optimsoc:system:compute_tile_dm-nexys4ddr
+# setup as in Milestone 1, then
+
+mkdir ~/src/sim2_test_dir
+cd ~/src/sim2_test_dir
+optimsoc-fusesoc --cores-root $HOME/optimsoc/syn sim optimsoc:system:compute_tile_dm-nexys4ddr
 ```
+
+## Milestone 3: Synthesis of Milestone 2
+Synthesis of Milestone 2 simulation
