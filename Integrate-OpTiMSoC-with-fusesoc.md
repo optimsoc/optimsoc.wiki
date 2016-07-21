@@ -58,5 +58,20 @@ cd ~/src/sim2_test_dir
 optimsoc-fusesoc --cores-root $HOME/optimsoc/syn sim optimsoc:system:compute_tile_dm-nexys4ddr
 ```
 
+### Notes from Stefan
+```
+Beim Start der Simulation wird das pseudoterminal angezeigt, dahin
+solltest du dich verbinden können (das teste ich gerade). Danach macht
+der DDR recht viel Lärm. Es dürfte erst nach ein paar Minuten
+funktionieren sich zu verbinden:
+
+  opensocdebugd uart device=/dev/pts/9
+
+Wenn man das in der GUI öffnet, muss man aufpassen wegen DPI und
+"launch_simulation -noclean_dir" bzw. "relaunch_simulation -noclean_dir"
+ausführen bzw. in der GUI bei den Simulation Settings das entsprechend
+auswählen (ist keine TCL property..)
+```
+
 ## Milestone 3: Synthesis of Milestone 2
 Synthesis of Milestone 2 simulation
