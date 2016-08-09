@@ -85,3 +85,10 @@ vivado optimsoc_system_compute_tile_dm-nexys4ddr.xpr
 
 ## Milestone 3: Synthesis of Milestone 2
 Synthesis of Milestone 2 simulation
+
+Same setup as in Milestone 2
+~~~
+mkdir ~/src/syn_test_dir
+cd ~/src/syn_test_dir
+optimsoc-fusesoc --cores-root $HOME/src/optimsoc/syn build optimsoc:system:compute_tile_dm-nexys4ddr
+~~~
