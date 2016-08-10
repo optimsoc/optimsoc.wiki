@@ -10,7 +10,6 @@ The goal of this project is to
 * compute_tile system works in verilator
 
 ## TODO
-* make examples part of the build again (requires fusesoc sim to build without running the simulation)
 * update documentation
 
 # New instructions
@@ -24,7 +23,7 @@ git checkout fusesoc
 
 # build optimsoc
 cd ~/src/optimsoc
-make BUILD_EXAMPLES=no
+make
 
 # load optimsoc environment (ensure that no other glip/optimsoc parts are in the environment!)
 . ~/src/optimsoc/objdir/dist/optimsoc-environment.sh
