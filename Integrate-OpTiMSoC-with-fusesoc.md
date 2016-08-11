@@ -36,7 +36,7 @@ cd ~/src/sim_test_dir
 ## Verilator simulation
 ```shell
 # (at LIS: load verilator)
-module load veripool/verilator/3.88
+module load veripool/verilator/3.886
 
 optimsoc-fusesoc --verbose --cores-root $HOME/src/optimsoc/examples sim optimsoc:examples:compute_tile_simonly
 ```
