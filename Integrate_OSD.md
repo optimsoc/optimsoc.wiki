@@ -38,7 +38,7 @@ This page outlines the plans to switch the debug system into Open SoC Debug
 - First software version available at https://github.com/opensocdebug/software/tree/draft
 
 ## Implementation Plan
-### Milestone 1: Bootstrap
+### [DONE] Milestone 1: Bootstrap
 1. Remove all debug support from optimsoc
 2. Integrate new ring interconnect and SCM controller module
 3. Connect to system with OSD software
@@ -49,11 +49,53 @@ Goal: Connection from host to optimsoc system in simulation and enumeration of d
 Notes
 - Initially copying the source code into our tree should be sufficient; switch to fusesoc or other code integration if that is ready.
 
-### Milestone 2: Memory Initialization
+### [CURRENT] Milestone 2: Memory Initialization
 1. Create Memory Access Module for OSD based on existing MAM with Wishbone interface (testbench!)
 2. Integrate new MAM into 
 
 Goal: Software can run on an OpTiMSoC system again (execution visible in simulation waveforms, or similar)
+
+Testing:
+- use integrate-mam branch
+- build optimsoc
+- run compute_tile_simonly with `--USE_DEBUG 1` 
+- connect with `opensocdebugd tcp`
+- connect with osd-cli
+
+```shell
+# build optimsoc
+cd ~/src/optimsoc
+git checkout integrate-mam
+make
+
+# build software
+. ~/src/optimsoc/dist/optimsoc-environment.sh
+cd ~/src
+git clone https://github.com/optimsoc/baremetal-apps.git
+cd baremetal-apps/hello
+make
+
+. ~/src/optimsoc/dist/optimsoc-environment.sh
+
+mkdir ~/buildout-integrate-mam
+cd ~/buildout-integrate-mam
+optimsoc-fusesoc --cores-root $HOME/src/optimsoc/examples sim --build-only optimsoc:examples:compute_tile_simonly --USE_DEBUG 1
+build/optimsoc_examples_compute_tile_simonly/sim-verilator/obj_dir/Vtb_compute_tile --vcd
+
+# on another console
+. ~/src/optimsoc/dist/optimsoc-environment.sh
+opensocdebugd tcp
+
+# on yet another console
+osd-cli
+
+# inside osd-cli
+reset -halt
+mem loadelf /home/no56hud/src/baremetal-apps/hello/hello.elf 2
+start
+
+# now the system runs. after a couple of seconds, the simulation should stop and in `~/buildout-integrate-mam/stdout.000` the output of the application should be recorded.
+```
 
 ### Milestone 3: Integrate Software Traces
 
