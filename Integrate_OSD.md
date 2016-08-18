@@ -97,6 +97,14 @@ start
 # now the system runs. after a couple of seconds, the simulation should stop and in `~/buildout-integrate-mam/stdout.000` the output of the application should be recorded.
 ```
 
+For Synthesis:
+```shell
+optimsoc-fusesoc --cores-root /home/no56hud/src/optimsoc/examples build optimsoc:examples:compute_tile_nexys4ddr
+opensocdebugd uart device=/dev/ttyUSB1 speed=115200
+osd-cli
+mem test
+```
+
 ### Milestone 3: Integrate Software Traces
 
 Goal: printf() and OPTIMSOC_TRACE messages are received by the host.
