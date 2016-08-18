@@ -69,13 +69,13 @@ git checkout integrate-mam
 make
 
 # build software
-. ~/src/optimsoc/dist/optimsoc-environment.sh
+. ~/src/optimsoc/objdir/dist/optimsoc-environment.sh
 cd ~/src
 git clone https://github.com/optimsoc/baremetal-apps.git
 cd baremetal-apps/hello
 make
 
-. ~/src/optimsoc/dist/optimsoc-environment.sh
+. ~/src/optimsoc/objdir/dist/optimsoc-environment.sh
 
 mkdir ~/buildout-integrate-mam
 cd ~/buildout-integrate-mam
@@ -83,7 +83,7 @@ optimsoc-fusesoc --cores-root $HOME/src/optimsoc/examples sim --build-only optim
 build/optimsoc_examples_compute_tile_simonly/sim-verilator/obj_dir/Vtb_compute_tile --vcd
 
 # on another console
-. ~/src/optimsoc/dist/optimsoc-environment.sh
+. ~/src/optimsoc/objdir/dist/optimsoc-environment.sh
 opensocdebugd tcp
 
 # on yet another console
