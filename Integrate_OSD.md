@@ -113,7 +113,7 @@ TODO: errors during reading memory, not needed for current demo
 optimsoc-fusesoc --cores-root /path/to/optimsoc/sources/examples build optimsoc:examples:system_2x2_cccc_nexys4ddr
 opensocdebugd uart device=/dev/ttyUSB1 speed=12000000
 export PYTHONPATH=$OPTIMSOC/host/lib/python2.7/site-packages/
-python $OPTIMSOC/host/share/opensocdebug/examples/runelf.py --no-ctm hello.elf
+python $OPTIMSOC/host/share/opensocdebug/examples/runelf.py --no-ctm hello.elf --verify-memload
 ```
 
 You can then find `stm003.log`, `stm006.log`, `stm009.log` and `stm012.log`
