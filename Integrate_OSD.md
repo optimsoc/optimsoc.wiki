@@ -115,3 +115,5 @@ opensocdebugd uart device=/dev/ttyUSB1 speed=12000000
 export PYTHONPATH=$OPTIMSOC/host/lib/python2.7/site-packages/
 python $OPTIMSOC/host/share/opensocdebug/examples/runelf.py --no-ctm hello.elf
 ```
+
+You can then find `stm003.log`, `stm006.log`, `stm009.log` and `stm012.log`
