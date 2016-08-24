@@ -49,7 +49,7 @@ Goal: Connection from host to optimsoc system in simulation and enumeration of d
 Notes
 - Initially copying the source code into our tree should be sufficient; switch to fusesoc or other code integration if that is ready.
 
-### [CURRENT] Milestone 2: Memory Initialization
+### [PARTLY DONE] Milestone 2: Memory Initialization
 1. Create Memory Access Module for OSD based on existing MAM with Wishbone interface (testbench!)
 2. Integrate new MAM into 
 
@@ -105,6 +105,13 @@ osd-cli
 mem test
 ```
 
-### Milestone 3: Integrate Software Traces
+TODO: errors during reading memory, not needed for current demo
 
-Goal: printf() and OPTIMSOC_TRACE messages are received by the host.
+### [DONE] Milestone 3: Integrate Software Traces
+
+```shell
+optimsoc-fusesoc --cores-root /path/to/optimsoc/sources/examples build optimsoc:examples:system_2x2_cccc_nexys4ddr
+opensocdebugd uart device=/dev/ttyUSB1 speed=12000000
+export PYTHONPATH=$OPTIMSOC/host/lib/python2.7/site-packages/
+python $OPTIMSOC/host/share/opensocdebug/examples/runelf.py --no-ctm hello.elf
+```
